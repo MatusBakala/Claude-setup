@@ -94,6 +94,9 @@ Nástroj Agent nemá povinné polia, preto šablónu vynúti hook `scripts/brief
 Cieľ, Čítaj, Upravuj, Testy, Hotovo keď (a pri `isolation: worktree` bez Bázy s commitom) volanie
 implementera zablokuje s dôvodom. Doplň chýbajúce riadky a zavolaj znova – neobchádzaj ho.
 
+Hodnota každého poľa musí byť na tom istom riadku hneď za `Pole:` (bez poznámky v zátvorke pred dvojbodkou);
+zoznam pod názvom poľa hook nevidí. Dlhé zadanie ulož do súboru v scratchpade a v poli `Čítaj:` naň odkáž.
+
 Ostatní agenti dostanú aspoň cieľ, presný rozsah (súbory / diff `base..head`) a čo majú vrátiť.
 
 Po návrate:
