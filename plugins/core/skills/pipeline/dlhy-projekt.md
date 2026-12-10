@@ -38,6 +38,11 @@ agentov priebežne: kto ide zle, dostane opravu hneď, nie až po skončení cel
 vlny (už po spojení) daj novému implementerovi s Bázou = aktuálny HEAD – starý worktree spojenú
 vlnu nevidí.
 
+**Denník vlny.** Po každom výsledku agenta, spojení, review a oprave dopíš riadok do súboru
+v scratchpade (napr. `vlny-agenti.md`): id agenta, báza, commit, stav (beží, spojené, vrátené),
+nálezy review a výsledok testov. Kompaktovanie konverzácie detaily zotrie a denník je potom jediný
+presný zdroj o agentoch; `PLAN.md` drží len odovzdávku medzi sessions.
+
 ## Stav v PLAN.md (odovzdávka)
 
 Kontajner v cloude zaniká a práca prechádza medzi zariadeniami. `PLAN.md` preto vždy obsahuje:

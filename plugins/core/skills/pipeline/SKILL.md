@@ -121,6 +121,9 @@ Výsledok agenta obsahuje jeho `agentId`. `SendMessage` s `to: <agentId>` ho obn
   časť plánu, agent zrušený používateľom, alebo keď by stará história skôr mýlila (zlý smer od začiatku).
 - **Počas behu:** agenti bežia na pozadí. Keď kým beží zistíš, že ide zle (nová informácia, zmena
   rozhrania), pošli mu `SendMessage` hneď; keď je jeho práca zbytočná, zastav ho `TaskStop`.
+- **Oneskorené hlásenie:** správa o dokončení agenta môže prísť až po kompaktovaní, keď je jeho práca
+  dávno spojená. Než povieš, že niečo beží alebo práve skončilo, over to v denníku vlny a v gite
+  (`git worktree list`, `git merge-base --is-ancestor <commit> HEAD`).
 - Ak `SendMessage` v session nie je, zadaj znova novým volaním `Agent` s tým, čo už existuje.
 
 ## Review
