@@ -19,3 +19,6 @@ sú v `CLAUDE.md` / `AGENTS.md` projektu a majú prednosť.
 - Keď SourceKit hlási „Cannot find 'X' in scope“ alebo „does not conform to Equatable“ hneď po pridaní,
   zlúčení či zmazaní súborov (alebo pre súbory v worktree) → nenaháňaj to, spusti `BuildProject` a ber jeho
   výsledok ako pravdu; index sa dobehne neskôr.
+- Keď ideš zostaviť alebo spustiť appku cez MCP → najprv cez `XcodeListSchemes` over, že aktívna je schéma appky
+  (podľa potreby `XcodeSwitchScheme`), lebo `BuildProject` s inou schémou zostaví iba vedľajší cieľ a aj tak ohlási
+  úspech; podozrivý je build hotový za zlomok sekundy.
