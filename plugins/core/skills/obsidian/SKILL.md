@@ -19,3 +19,8 @@ Tu sú overené poučenia z praxe.
   značkami. Otestuj to tak, že pole zmeníš cez `obsidian property:set`, spustíš skript a overíš, že pole
   prežilo. Obsidian pri tom prepíše formát YAML (úvodzovky), na čo musí byť skript pripravený.
   Testovaciu poznámku potom vráť zo zálohy.
+- Keď program zapisuje do poznámok cudzí text (názov súboru, prepis reči, obsah z webu) → okrem znakov Markdownu
+  zneškodni aj `<%` a `%>`, lebo doplnok Templater môže text medzi nimi spustiť ako kód, a `::`, z ktorého Dataview
+  robí vlastnosť. V texte daj spätnú lomku aj dovnútra značky (`\<\%`, `%\>`, `\:\:`), samotné `\<%` značku nechá celú.
+  Vo vlastnostiach (YAML) píš hodnoty v dvojitých úvodzovkách a `<` a `>` ako `\u003c` a `\u003e`.
+  Overené parserom Markdownu a JSON, so samotnými doplnkami neskúšané.
