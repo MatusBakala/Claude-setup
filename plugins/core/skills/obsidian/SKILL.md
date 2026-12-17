@@ -23,3 +23,4 @@ Tu sú overené poučenia z praxe.
   zneškodni aj `<%` a `%>`, lebo doplnok Templater môže text medzi nimi spustiť ako kód, a `::`, z ktorého Dataview
   robí vlastnosť. V texte daj spätnú lomku aj dovnútra značky (`\<\%`, `%\>`, `\:\:`), samotné `\<%` značku nechá celú.
   Vo vlastnostiach (YAML) píš hodnoty v dvojitých úvodzovkách a `<` a `>` ako `\u003c` a `\u003e`.
+  Overené parserom Markdownu a JSON, so samotnými doplnkami neskúšané.
