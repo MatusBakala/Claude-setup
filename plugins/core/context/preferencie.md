@@ -1,6 +1,7 @@
 # Preferencie (globálne, z pluginu core)
 
 ## Komunikácia
+- Odpovedaj mi po slovensky, aj keď je zadanie po anglicky alebo session spustila iná session.
 - Kód, názvy premenných a commit správy po anglicky. Názvy a popisy
   pull requestov (a issues) píš po slovensky.
 - Stručne a vecne. Najprv výsledok, potom detaily.
