@@ -55,19 +55,19 @@ sú v hlavičke agenta; meň ich, len keď náročnosť konkrétnej úlohy patr�
 | nájsť, kde niečo je | `hladac` | Haiku · high |
 | rozbitý build / prostredie | `build-error-resolver` | Sonnet · low |
 | bežná časť, review vlny, vystopovanie toku | `implementer`, `code-reviewer`, `code-explorer` | Sonnet · medium |
-| zložitejšia, ale jasne zadaná časť; bezpečnosť | `implementer`, `security-reviewer` | Sonnet · high |
-| plán štandardnej zmeny; ťažká logika (peniaze / riziko, migrácia, súbežnosť) | `architect`, `implementer` | Opus · medium |
+| dlhšia, ale jasne zadaná časť; bezpečnosť | `implementer`, `security-reviewer` | Sonnet · high |
+| plán štandardnej zmeny; zložitá časť a ťažká logika (peniaze / riziko, migrácia, súbežnosť) | `architect`, `implementer` | Opus · medium |
 | plán veľkej zmeny; finálne review so spúšťačom | `architect`, `code-reviewer` | Opus · high |
 | architektúra novej aplikácie (zriedka) | `architect` | Opus · xhigh |
 
-- Náročnosť časti určuje plán: `routine` → bežná, `tricky` → zložitejšia, `hard` → ťažká logika.
+- Náročnosť časti určuje plán: `routine` → bežná, `tricky` a `hard` → zložitá časť.
+  Zložitú časť daj hneď na Opus medium, nezačínaj ju so Sonnetom kvôli úspore.
   Pri malej zmene bez plánu ju určíš ty.
 - **Effort implementera (Sonnet) určuješ ty**, medium alebo high. Anthropic pre Sonnet 5.5 odporúča
   medium pre presne zadané agentické kódovanie a high pre ťažšie alebo dlhšie úlohy. Preto:
   - **medium** – časť je presne zadaná (súbory, rozhranie, testy) v známom kóde,
-  - **high** – časť je `tricky`, dlhšia (8+ úprav alebo 3+ súbory), v neznámom kóde, s nejasnými
-    okrajovými prípadmi, alebo projekt má v `PLAN.md` náročnosť „zložitý“ (high je potom predvolený
-    pre všetky jeho časti),
+  - **high** – časť je dlhšia (8+ úprav alebo 3+ súbory) alebo v neznámom kóde, ale jasne zadaná,
+    alebo projekt má v `PLAN.md` náročnosť „zložitý“ (high je potom predvolený pre jeho bežné časti),
   - opakovanie po slabom výsledku na medium → high, ďalší stupeň → Opus medium.
 - **Eskalácia:** slabý alebo zlý výsledok → zopakuj úlohu raz o stupeň vyššie (nové volanie `Agent`;
   chýbajúcu informáciu alebo opravu dopĺňaš tomu istému agentovi cez `SendMessage`). Druhé zlyhanie →

@@ -100,7 +100,8 @@ môže hodiť **v ktorejkoľvek** session (všeobecný postup, shell, git, prefe
 5. **Upratanie** – schválené a zamietnuté automatické inštinkty zmaž z `ecc-homunculus`
    (cesty pozri vyššie v „Kde čo je“), aby sa nezobrazovali dvakrát.
 
-6. **Súhrn** – jeden riadok: koľko schválených (kam), upravených, zamietnutých.
+6. **Súhrn** – pri každom uloženom pravidle napíš, kam sa uložilo (skill, globálne, projekt), a jedným riadkom
+   doplň, koľko bolo upravených a zamietnutých.
 
 ## Údržba (občas)
 

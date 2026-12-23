@@ -29,3 +29,10 @@ Overené poučenia pre appky pre iPhone. Build a Xcode MCP rieši skill `xcode`,
 - Pred testom na iPhone pri bezplatnom účte (personal team) → skontroluj `ExpirationDate` podpisového profilu
   (`security cms -D -i` na súbor v `~/Library/Developer/Xcode/UserData/Provisioning Profiles/`), lebo platí 7 dní
   a potom sa appka nespustí. Vtedy ju zostav a nainštaluj znova.
+- Keď klávesnica, widget alebo iné rozšírenie appky v simulátore zmizne alebo sa správa zle → skôr než určíš príčinu,
+  prečítaj najnovší záznam o páde v `~/Library/Logs/DiagnosticReports/`, lebo pád rozšírenia sa inak neohlási.
+- Keď inštaluješ novú verziu na iPhone, kde už appka funguje → nainštaluj ju cez starú a nikdy ju neodinštaluj, lebo
+  by sa zmazali jej dáta. Potom over cez `xcrun devicectl device info files`, že dáta (napr. modely) ostali.
+- Keď appka používa systémový model Apple (napr. `SpeechAnalyzer`) → over ho automatickou kontrolou priamo v iPhone,
+  lebo simulátor môže model hlásiť ako nainštalovaný, aj keď nefunguje, a Mac má voľnejšie limity. iPhone napríklad
+  odmietne druhú súbežnú analýzu (`SFSpeechErrorDomain` 16), preto živý náhľad ukonči pred konečným prepisom.
