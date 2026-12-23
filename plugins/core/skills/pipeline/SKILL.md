@@ -143,6 +143,8 @@ Výsledok agenta obsahuje jeho `agentId`. `SendMessage` s `to: <agentId>` ho obn
 3. **`security-reviewer`** (Sonnet high) paralelne vždy, keď diff zasahuje bezpečnostný spúšťač.
 
 Nálezy CRITICAL/HIGH over, daj opraviť (implementer s tým istým rozsahom) a review zopakuj.
+Ostatné nálezy a návrhy z hlásenia agenta nevynechaj: každý uveď používateľovi so stavom „opravené“,
+„zapísané (kde)“ alebo „otvorené“.
 Review nerob sám čítaním celého diffu – agent má čerstvé oči a tvoj kontext ostane čistý.
 
 ## Dve brány
