@@ -36,3 +36,5 @@ Overené poučenia pre appky pre iPhone. Build a Xcode MCP rieši skill `xcode`,
 - Keď appka používa systémový model Apple (napr. `SpeechAnalyzer`) → over ho automatickou kontrolou priamo v iPhone,
   lebo simulátor môže model hlásiť ako nainštalovaný, aj keď nefunguje, a Mac má voľnejšie limity. iPhone napríklad
   odmietne druhú súbežnú analýzu (`SFSpeechErrorDomain` 16), preto živý náhľad ukonči pred konečným prepisom.
+- Keď po akcii v simulátore čítaš diagnostický súbor alebo log → počkaj, kým sa záznam objaví (najviac pár sekúnd),
+  a čítaj časový úsek, ktorý akciu pokrýva, lebo skorý prázdny výsledok neznamená, že kód nebežal.
