@@ -54,6 +54,12 @@ Nezavádzaj ťažký framework bez súhlasu. Preferuj nástroje, ktoré už sú 
 null / undefined / prázdne, hraničné hodnoty, neplatný vstup, chyby úložiska alebo siete, veľké dáta,
 diakritika a špeciálne znaky, dátumy a časové zóny, desatinné čísla pri cenách (zaokrúhľovanie, tick size).
 
+## Poučenia
+
+- Keď kód závisí od cudzej služby (vyhľadávanie, mapy, platby) → testuj ho aj s uloženou skutočnou odpoveďou
+  a pred odovzdaním ho raz prejdi naživo celou cestou používateľa, lebo vymyslená odpoveď obsahuje len to, čo si
+  čakal, a chybu na rozhraní skryje. V samotných testoch službu naživo nevolaj.
+
 ## Anti-vzory
 
 - Test, ktorý prejde aj bez zmeny (príliš slabá assertion).
