@@ -36,3 +36,11 @@ Overené poučenia pre appky pre iPhone. Build a Xcode MCP rieši skill `xcode`,
 - Keď appka používa systémový model Apple (napr. `SpeechAnalyzer`) → over ho automatickou kontrolou priamo v iPhone,
   lebo simulátor môže model hlásiť ako nainštalovaný, aj keď nefunguje, a Mac má voľnejšie limity. iPhone napríklad
   odmietne druhú súbežnú analýzu (`SFSpeechErrorDomain` 16), preto živý náhľad ukonči pred konečným prepisom.
+- Keď po akcii v simulátore čítaš diagnostický súbor alebo log → počkaj, kým sa záznam objaví (najviac pár sekúnd),
+  a čítaj časový úsek, ktorý akciu pokrýva, lebo skorý prázdny výsledok neznamená, že kód nebežal.
+- Keď iPhone appka strieda veľké modely → počas prepnutia meraj najnižšiu voľnú pamäť (`os_proc_available_memory()`
+  každých 0,25 s), nie stav po ňom, a skús oba smery. Časti modelu načítavaj po jednej, lebo Core ML si pri načítaní
+  dočasne vezme pamäť na celé váhy a pamäť uvoľneného modelu vráti iOS až asi o sekundu. Veľký súbor čítaj po blokoch
+  v `autoreleasepool`, inak zostane v pamäti celý.
+- Keď po inštalácii skúšaš appku s modelom Core ML → najprv počkaj, kým sa model pripraví, lebo iOS ho po každej
+  inštalácii upravuje pre telefón nanovo a pri veľkom modeli to trvá desiatky sekúnd. Dovtedy to neber ako chybu appky.
