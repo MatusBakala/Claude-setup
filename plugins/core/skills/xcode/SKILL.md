@@ -1,6 +1,6 @@
 ---
 name: xcode
-description: Poučenia pre prácu s Xcode a Xcode MCP – build, spustenie appky, konzola, workspace. Načítaj pred prvým volaním nástroja mcp__xcode__* v session alebo keď niečo v Xcode nejde.
+description: Poučenia pre prácu s Xcode a Xcode MCP – build, spustenie appky, konzola, workspace. Načítaj pred prvým volaním nástroja mcp__xcode__* v session alebo keď niečo v Xcode nejde, a keď treba na Macu uvoľniť miesto.
 ---
 
 # Xcode
@@ -22,3 +22,8 @@ sú v `CLAUDE.md` / `AGENTS.md` projektu a majú prednosť.
 - Keď ideš zostaviť alebo spustiť appku cez MCP → najprv cez `XcodeListSchemes` over, že aktívna je schéma appky
   (podľa potreby `XcodeSwitchScheme`), lebo `BuildProject` s inou schémou zostaví iba vedľajší cieľ a aj tak ohlási
   úspech; podozrivý je build hotový za zlomok sekundy.
+- Keď je na Macu málo miesta → okrem DerivedData pozri aj systémy simulátorov (`xcrun simctl runtime list -v`, jeden
+  má 7 – 8 GB) a stiahnuté balíky v `~/Library/Caches/org.swift.swiftpm/repositories`. Pred zmazaním over, ktoré
+  simulátory (`xcrun simctl list devices`) a projekty (`Package.resolved`) ich používajú. Systém simulátora zmaž len so
+  súhlasom cez `xcrun simctl runtime delete <id>` (najprv `--dry-run`), lebo nejde do Koša, a potom over, že
+  zariadenia potrebné na testy ostali.
