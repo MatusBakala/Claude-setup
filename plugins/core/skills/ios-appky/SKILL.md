@@ -44,3 +44,7 @@ Overené poučenia pre appky pre iPhone. Build a Xcode MCP rieši skill `xcode`,
   v `autoreleasepool`, inak zostane v pamäti celý.
 - Keď po inštalácii skúšaš appku s modelom Core ML → najprv počkaj, kým sa model pripraví, lebo iOS ho po každej
   inštalácii upravuje pre telefón nanovo a pri veľkom modeli to trvá desiatky sekúnd. Dovtedy to neber ako chybu appky.
+- Keď pri iPhone appke nie je po ruke Mac → logiku bez závislosti od iOS daj do samostatného Swift balíka a testuj ju
+  cez `swift test` na Linuxe, zostavenie a testy v simulátore nechaj na macOS v GitHub Actions (spúšťaj ich len pri
+  zmene appky, sú pomalé). Kľúčenku, polohu na pozadí a upozornenia over na skutočnom telefóne a dovtedy ich hlás ako
+  neoverené.
