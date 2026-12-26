@@ -59,6 +59,9 @@ diakritika a špeciálne znaky, dátumy a časové zóny, desatinné čísla pri
 - Keď kód závisí od cudzej služby (vyhľadávanie, mapy, platby) → testuj ho aj s uloženou skutočnou odpoveďou
   a pred odovzdaním ho raz prejdi naživo celou cestou používateľa, lebo vymyslená odpoveď obsahuje len to, čo si
   čakal, a chybu na rozhraní skryje. V samotných testoch službu naživo nevolaj.
+- Keď v teste nahrádzaš knižnicu → náhrada nesmie vedieť viac než skutočná (metódy, ktoré knižnica nemá, tvar chyby,
+  kedy sa volanie naozaj odošle), a hlavnú cestu raz over so skutočnou knižnicou. Štedrejšia náhrada, napr. obyčajný
+  Promise, chybu skryje a test prejde, hoci kód v prevádzke nefunguje.
 
 ## Anti-vzory
 
