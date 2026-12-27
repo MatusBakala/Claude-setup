@@ -82,7 +82,7 @@
     ],
     "SubagentStop": [
       {
-        "matcher": "implementer",
+        "matcher": "^(core:)?implementer$",
         "hooks": [
           {
             "type": "command",
