@@ -6,7 +6,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/session-context.py\"",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/session-context.py\" preferencie",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/session-context.py\" instinkty",
             "timeout": 15
           },
           {

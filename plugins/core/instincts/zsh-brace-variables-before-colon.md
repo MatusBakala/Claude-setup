@@ -1,6 +1,7 @@
 ---
 id: zsh-brace-variables-before-colon
 trigger: when a zsh command puts a variable right before a colon, such as git show $rev:path
+short: In zsh write `"${rev}:path"`, not `$rev:path`; zsh reads a colon after a variable as a modifier.
 confidence: 0.7
 domain: workflow
 source: approved

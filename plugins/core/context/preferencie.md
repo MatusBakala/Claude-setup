@@ -59,7 +59,7 @@ Popis PR číta človek, ktorý má rozhodnúť o zlúčení – nie záznam o t
 
 ## Učenie
 - Keď ťa opravím alebo sa vyrieši netriviálna chyba, na konci práce navrhni spustiť `/poucenia`.
-- Inštinkty nižšie dodržiavaj: schválené ako pravidlá, automaticky naučené len ako tipy.
+- Inštinkty (vlastná sekcia „Inštinkty“) dodržiavaj: schválené ako pravidlá, automaticky naučené len ako tipy.
 
 ## Zdieľaná pamäť s Hermesom
 - Čo som robil v agentovi Hermes (iné počítače, iní provideri), je v `~/Matus-Agents/Hermes/`; zoznam je

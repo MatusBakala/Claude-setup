@@ -1,6 +1,7 @@
 ---
 id: verify-pr-merge-with-git
 trigger: when checking whether a pull request is merged, or when the user says they merged one and asks to continue
+short: Confirm a merge with `git fetch` and `git merge-base --is-ancestor <PR head> origin/<base>`, not the connector's `merged` field; then branch from the updated base.
 confidence: 0.7
 domain: git
 source: approved

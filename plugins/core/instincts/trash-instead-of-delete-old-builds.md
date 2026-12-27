@@ -1,6 +1,7 @@
 ---
 id: trash-instead-of-delete-old-builds
 trigger: when cleaning up old builds, derived data, temporary files or old app copies on the user's Mac
+short: Move old builds, derived data, temporary files and app copies to the Trash instead of deleting them, and list what was moved.
 confidence: 0.9
 domain: workflow
 source: approved

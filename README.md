@@ -52,6 +52,10 @@ práca → hooky zapisujú volania nástrojov aj tvoje správy → observer (Hai
       → na začiatku každej session sa vložia do kontextu (schválené ako pravidlá, automatické ≥ 0.7 ako tipy)
 ```
 
+Claude Code nahradí výstup hooku dlhší ako 10 000 znakov ukážkou prvých 2 000. Preferencie a inštinkty preto
+vkladajú dve samostatné volania `session-context.py` a zo schváleného inštinktu ide do kontextu len riadok
+`short`. Keby sa inštinkty aj tak nezmestili, posledné ostanú len ako id s priečinkom, kde sa dajú dočítať.
+
 Lokálne automatické inštinkty v cloude zaniknú s kontajnerom – preto je dôležité občas spustiť `/poucenia`.
 
 ## Mapa pamäte v Obsidiane
@@ -130,7 +134,8 @@ Vlastné úpravy v `learning/` (v kóde označené komentárom `claude-setup:`):
   bez kľúčového slova (GitHub, Anthropic/OpenAI, AWS, Slack, Google, JWT, PEM); čistenie po 30 dňoch
   maže aj spracované archívy (`processed-*`).
 - `agents/observer-loop.sh` – effort observera je nastavený (`ECC_OBSERVER_EFFORT`, predvolene low);
-  observer dostane zoznam schválených inštinktov; analyzuje **najstaršie** záznamy a archivuje len tie,
+  observer štartuje bez konektorov, MCP serverov, pluginov, hookov a skillov; číta len svoj dátový priečinok
+  a zapisuje len inštinkty; dostane zoznam schválených aj už naučených inštinktov; analyzuje **najstaršie** záznamy a archivuje len tie,
   zvyšok počká na ďalší beh (predtým sa pri veľkej aktivite staršie záznamy stratili).
 - `agents/session-guardian.sh` – zámok starší ako 10 minút sa považuje za neplatný; v cloude
   (`CLAUDE_CODE_REMOTE=true`) sa nepoužíva časové okno 8:00–23:00 (kontajner beží v UTC).

@@ -65,6 +65,7 @@ môže hodiť **v ktorejkoľvek** session (všeobecný postup, shell, git, prefe
    ---
    id: kebab-case-nazov
    trigger: when <konkrétna situácia>
+   short: <pravidlo na jeden riadok, do 200 znakov, aj s tým, kedy platí>
    confidence: 0.8
    domain: code-style | testing | git | debugging | workflow | file-patterns | trading
    source: approved
@@ -76,6 +77,9 @@ môže hodiť **v ktorejkoľvek** session (všeobecný postup, shell, git, prefe
    ## Action
    <čo robiť, jedna jasná veta; dôvod len všeobecne, bez odkazu na konkrétnu session>
    ```
+
+   Do kontextu session ide len `short` (pri globálnom inštinkte povinné, stráži ho test), celé znenie
+   ostáva v súbore. Všetky inštinkty spolu majú limit 9 500 znakov; čo sa nezmestí, vypíše sa len ako id.
 
    - **Tematický skill:** poučenie dopíš ako jednu odrážku do sekcie `## Poučenia` v jeho `SKILL.md`
      (bez frontmatteru inštinktu; „keď … → urob …, lebo …“). Nový skill založ s frontmatterom `name` a
