@@ -35,7 +35,8 @@ vynúti:
 
 - **PreToolUse (Agent)** – zadanie pre `implementer` bez riadkov Cieľ, Čítaj, Upravuj, Testy,
   Hotovo keď (pri `isolation: worktree` aj bez Bázy s commitom) zablokuje s dôvodom.
-- **SubagentStop (implementer)** – report bez `commit: <sha>` alebo `BLOCKED` vráti agentovi raz
+- **SubagentStop (`core:implementer` aj vlastný `implementer`)** – report (posledná správa alebo nástroj
+  SubagentHandback) bez `commit: <sha>` alebo `BLOCKED` vráti agentovi raz
   do práce; pri druhom zastavení ho pustí a rozhodne orchestrátor.
 
 Ostatných agentov nekontroluje. Vypnúť: `CORE_BRIEF_CHECK=off`.
