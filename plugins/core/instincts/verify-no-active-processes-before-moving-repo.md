@@ -1,6 +1,7 @@
 ---
 id: verify-no-active-processes-before-moving-repo
 trigger: when moving, renaming or retiring a project or repository directory
+short: Before moving, renaming or retiring a project folder, check that nothing runs in it and that a dry-run sync shows no differences; otherwise stop and ask.
 confidence: 0.6
 domain: workflow
 source: approved

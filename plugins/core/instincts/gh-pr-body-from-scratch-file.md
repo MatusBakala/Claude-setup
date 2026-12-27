@@ -1,6 +1,7 @@
 ---
 id: gh-pr-body-from-scratch-file
 trigger: when creating or editing a pull request with gh and the description is longer than one line or contains diacritics
+short: Write a longer or accented PR description to a scratchpad file and pass it with `gh pr create -F` or `gh pr edit --body-file`, never inline or as a heredoc.
 confidence: 0.8
 domain: git
 source: approved

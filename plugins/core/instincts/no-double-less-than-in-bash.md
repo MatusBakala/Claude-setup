@@ -1,6 +1,7 @@
 ---
 id: no-double-less-than-in-bash
 trigger: when a Bash command would contain two less-than signs in a row, even inside quotes or a grep pattern
+short: Never put two less-than signs in a row in a Bash command, not even in quotes (a hook rejects it); match conflict markers with `<{7}` and write longer text with Write.
 confidence: 0.8
 domain: workflow
 source: approved

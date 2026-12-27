@@ -1,6 +1,7 @@
 ---
 id: keep-working-while-user-away
 trigger: when the user says they are away from the computer or asks what can be done without them
+short: While the user is away, do every step that needs no input, leave decisions and manual tests for their return, then report briefly.
 confidence: 0.8
 domain: workflow
 source: approved

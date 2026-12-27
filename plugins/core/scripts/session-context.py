@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """SessionStart hook: vloží do kontextu preferencie a inštinkty.
 
+Volá sa dvakrát, s argumentom `preferencie` a `instinkty`. Claude Code meria každý výstup hooku
+zvlášť a dlhší ako 10 000 znakov nahradí ukážkou prvých 2 000, zvyšok by sa do kontextu nedostal.
+
 Zdroje (v tomto poradí):
   1. <plugin>/context/preferencie.md            - globálne preferencie
   2. <plugin>/instincts/*.md                    - schválené globálne inštinkty
@@ -20,6 +23,8 @@ PLUGIN_ROOT = Path(os.environ.get("CLAUDE_PLUGIN_ROOT") or Path(__file__).resolv
 AUTO_MIN_CONFIDENCE = float(os.environ.get("CORE_AUTO_INSTINCT_MIN_CONFIDENCE", "0.7"))
 AUTO_MAX = int(os.environ.get("CORE_AUTO_INSTINCT_MAX", "6"))
 INSTINCT_SUFFIXES = {".md", ".yaml", ".yml"}
+MAX_CHARS = 9_500  # limit Claude Code je 10 000 znakov na jeden výstup hooku
+AUTO_TITLE = "Automaticky naučené (zatiaľ neschválené, ber ako tip, nie pravidlo)"
 
 
 def read_hook_input():
@@ -75,6 +80,7 @@ def parse_instinct(path):
     except ValueError:
         meta["confidence"] = 0.5
     meta["action"] = action
+    meta["dir"] = str(path.parent)
     return meta
 
 
@@ -93,14 +99,15 @@ def load_dir(directory):
 def homunculus_dirs(root):
     """Adresáre s auto-learned inštinktmi (projektový + globálny)."""
     learning = PLUGIN_ROOT / "learning" / "scripts"
+    # Cesty idú ako argumenty: názov priečinka vložený do skriptu by sa mohol vykonať ako príkaz.
     script = (
-        f'. "{learning}/lib/homunculus-dir.sh"; '
-        f'_clv2_resolve_homunculus_dir; '
-        f'CLAUDE_PROJECT_DIR="{root}" . "{learning}/detect-project.sh" >/dev/null 2>&1; '
-        f'echo "$PROJECT_DIR"'
+        '. "$1/lib/homunculus-dir.sh"; '
+        '_clv2_resolve_homunculus_dir; '
+        'CLAUDE_PROJECT_DIR="$2" . "$1/detect-project.sh" >/dev/null 2>&1; '
+        'echo "$PROJECT_DIR"'
     )
     try:
-        out = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=8)
+        out = subprocess.run(["bash", "-c", script, "bash", str(learning), str(root)], capture_output=True, text=True, timeout=8)
         lines = [l for l in out.stdout.splitlines() if l.strip()]
     except Exception:
         return []
@@ -113,54 +120,76 @@ def homunculus_dirs(root):
 
 
 def fmt(inst):
+    if inst.get("short"):
+        return f"- **{inst['id']}** — {inst['short']}"
     trigger = inst.get("trigger", "").removeprefix("when ").removeprefix("keď ")
-    return f"- **{inst['id']}** ({inst['confidence']:.2f}) — keď {trigger}: {inst['action']}"
+    return f"- **{inst['id']}** — keď {trigger}: {inst['action']}"
 
 
-def main():
-    data = read_hook_input()
-    root = project_root(data.get("cwd"))
-    parts = []
+def render(groups, full):
+    """Prvých `full` inštinktov vypíše celých, zo zvyšku len id a priečinok, kde sa dajú dočítať.
 
+    Automaticky naučené sa v zvyšku vynechajú, aby nevyzerali ako schválené pravidlá.
+    """
+    lines = ["# Inštinkty (naučené pravidlá)"]
+    rest = {}
+    for title, instincts in groups:
+        shown, full = instincts[:full], max(0, full - len(instincts))
+        if shown:
+            lines.append(f"\n## {title}")
+            lines.extend(fmt(i) for i in shown)
+        if title != AUTO_TITLE:
+            for inst in instincts[len(shown):]:
+                rest.setdefault(inst["dir"], []).append(inst["id"])
+    if rest:
+        lines.append("\n## Nezmestili sa – keď sa týkajú úlohy, prečítaj si `<priečinok>/<id>.md`")
+        lines.extend(f"- {directory}: {', '.join(ids)}" for directory, ids in rest.items())
+    return "\n".join(lines)
+
+
+def preferences():
     prefs = PLUGIN_ROOT / "context" / "preferencie.md"
-    if prefs.is_file():
-        parts.append(prefs.read_text(encoding="utf-8").strip())
+    return prefs.read_text(encoding="utf-8").strip() if prefs.is_file() else ""
 
-    approved_global = (load_dir(PLUGIN_ROOT / "instincts")
-                       + load_dir(PLUGIN_ROOT / "instincts" / "osobne"))
-    approved_project = load_dir(root / ".claude" / "instincts")
-    approved_ids = {i["id"] for i in approved_global + approved_project}
+
+def instincts(root):
+    approved = [
+        (f"Schválené – {label} (celé znenie: {directory}/<id>.md)", load_dir(directory))
+        for label, directory in (
+            (f"projekt {root.name}", root / ".claude" / "instincts"),
+            ("globálne", PLUGIN_ROOT / "instincts"),
+            ("osobné", PLUGIN_ROOT / "instincts" / "osobne"),
+        )
+    ]
 
     auto = []
-    seen = set(approved_ids)
+    seen = {i["id"] for _, group in approved for i in group}
     for d in homunculus_dirs(root):
         for inst in load_dir(d):
             if inst["id"] not in seen and inst["confidence"] >= AUTO_MIN_CONFIDENCE:
                 auto.append(inst)
                 seen.add(inst["id"])
     auto.sort(key=lambda i: -i["confidence"])
-    auto = auto[:AUTO_MAX]
 
-    if approved_global or approved_project or auto:
-        section = ["# Inštinkty (naučené pravidlá)"]
-        if approved_global:
-            section.append("\n## Schválené – globálne")
-            section.extend(fmt(i) for i in approved_global)
-        if approved_project:
-            section.append(f"\n## Schválené – projekt {root.name}")
-            section.extend(fmt(i) for i in approved_project)
-        if auto:
-            section.append("\n## Automaticky naučené (zatiaľ neschválené, ber ako tip, nie pravidlo)")
-            section.extend(fmt(i) for i in auto)
-        parts.append("\n".join(section))
+    # Od najdôležitejších: keď sa všetko nezmestí, skracuje sa od konca.
+    groups = approved + [(AUTO_TITLE, auto[:AUTO_MAX])]
+    total = sum(len(group) for _, group in groups)
+    if not total:
+        return ""
+    for full in range(total, -1, -1):
+        text = render(groups, full)
+        if len(text) <= MAX_CHARS:
+            break
+    return text
 
-    if not parts:
+
+def main():
+    data = read_hook_input()
+    text = preferences() if sys.argv[1] == "preferencie" else instincts(project_root(data.get("cwd")))
+    if not text:
         return
     print(json.dumps({
-        "hookSpecificOutput": {
-            "hookEventName": "SessionStart",
-            "additionalContext": "\n\n".join(parts),
-        }
+        "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": text}
     }, ensure_ascii=False))
 
 

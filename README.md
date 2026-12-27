@@ -52,6 +52,10 @@ práca → hooky zapisujú volania nástrojov aj tvoje správy → observer (Hai
       → na začiatku každej session sa vložia do kontextu (schválené ako pravidlá, automatické ≥ 0.7 ako tipy)
 ```
 
+Claude Code nahradí výstup hooku dlhší ako 10 000 znakov ukážkou prvých 2 000. Preferencie a inštinkty preto
+vkladajú dve samostatné volania `session-context.py` a zo schváleného inštinktu ide do kontextu len riadok
+`short`. Keby sa inštinkty aj tak nezmestili, posledné ostanú len ako id s priečinkom, kde sa dajú dočítať.
+
 Lokálne automatické inštinkty v cloude zaniknú s kontajnerom – preto je dôležité občas spustiť `/poucenia`.
 
 ## Mapa pamäte v Obsidiane

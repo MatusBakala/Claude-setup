@@ -1,6 +1,7 @@
 ---
 id: run-failing-check-on-main-first
 trigger: when a test, script or build check fails on a working branch and the cause is not obvious from the change
+short: When a check fails for an unclear reason, run it on main in a temporary detached worktree before saying whether the change caused it.
 confidence: 0.8
 domain: debugging
 source: approved

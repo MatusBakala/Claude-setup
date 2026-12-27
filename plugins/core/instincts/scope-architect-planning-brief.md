@@ -1,6 +1,7 @@
 ---
 id: scope-architect-planning-brief
 trigger: when spawning an architect or planner subagent to plan a feature step
+short: Give a planning subagent an explicit list of files and sections to read and a length limit for the plan; tell it not to read the whole codebase.
 confidence: 0.7
 domain: workflow
 source: approved

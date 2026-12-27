@@ -1,6 +1,7 @@
 ---
 id: recreate-missing-agent-worktree-from-base
 trigger: when a resumed implementer agent reports that its isolated git worktree no longer exists after an interruption
+short: If a resumed agent's worktree is gone, check `git worktree list`, recreate it on a new branch from the brief's base commit and resume the agent with the new path.
 confidence: 0.8
 domain: workflow
 source: approved

@@ -1,6 +1,7 @@
 ---
 id: cherry-pick-agent-worktree-commits
 trigger: when integrating commits made by an implementer agent in its own git worktree into the main checkout
+short: Take an agent's worktree commits one at a time with `git cherry-pick --no-commit`, keeping both sides in shared lists; for a second commit of the same agent read the full rule.
 confidence: 0.7
 domain: git
 source: approved

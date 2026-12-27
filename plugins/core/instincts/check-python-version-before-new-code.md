@@ -1,6 +1,7 @@
 ---
 id: check-python-version-before-new-code
 trigger: when writing or running new Python code or scripts on this Mac
+short: Before new Python code run `python3 --version`; use `python3.12` when the default is too old for the features needed.
 confidence: 0.7
 domain: workflow
 source: approved

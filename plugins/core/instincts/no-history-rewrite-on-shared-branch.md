@@ -1,6 +1,7 @@
 ---
 id: no-history-rewrite-on-shared-branch
 trigger: when a branch the user has checked out on their own computer would need a force push, reset or rebase
+short: Don't force-push, reset or rebase a branch the user has pulled; propose it first, then give the exact commands to sync.
 confidence: 0.9
 domain: git
 source: approved

@@ -1,6 +1,7 @@
 ---
 id: reconcile-proposed-test-with-prior-verdict
 trigger: when proposing to test or try an option right after judging it weak or unsuitable
+short: When proposing to test an option just judged weak, say in one sentence why it is still worth it, or drop the proposal.
 confidence: 0.8
 domain: workflow
 source: approved

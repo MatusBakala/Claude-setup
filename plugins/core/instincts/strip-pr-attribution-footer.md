@@ -1,6 +1,7 @@
 ---
 id: strip-pr-attribution-footer
 trigger: when creating or editing a pull request, issue or comment on GitHub
+short: Never write AI attribution into a PR, issue or comment; read a new PR's body back and remove an appended footer with one edit (not in the cloud, there read the full rule).
 confidence: 0.9
 domain: git
 source: approved

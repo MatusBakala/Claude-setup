@@ -1,6 +1,7 @@
 ---
 id: stop-script-when-build-fails
 trigger: when writing a script or command chain that builds a program and then runs it
+short: In build-and-run commands make the run depend on the build (`&&`, or `set -e` with `pipefail`) and don't let a filter hide the build's exit code.
 confidence: 0.8
 domain: debugging
 source: approved

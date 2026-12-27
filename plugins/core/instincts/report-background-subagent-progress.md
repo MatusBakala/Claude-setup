@@ -1,6 +1,7 @@
 ---
 id: report-background-subagent-progress
 trigger: when a long-running subagent (architect, implementer, reviewer) runs in the background while the user waits for its result
+short: When starting a background subagent, tell the user what it will do, on which model and effort, and what comes next.
 confidence: 0.8
 domain: workflow
 source: approved

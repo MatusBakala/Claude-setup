@@ -1,6 +1,7 @@
 ---
 id: branch-held-by-other-worktree
 trigger: when git refuses to check out a branch because it is already used by another worktree (for example one owned by Codex or another agent)
+short: If git says a branch is used by another worktree, leave that worktree alone and start a new branch from the wanted branch's tip.
 confidence: 0.8
 domain: git
 source: approved

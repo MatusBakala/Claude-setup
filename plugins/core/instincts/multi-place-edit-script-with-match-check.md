@@ -1,6 +1,7 @@
 ---
 id: multi-place-edit-script-with-match-check
 trigger: when a prepared set of text replacements has to be applied to several places or several files at once
+short: Apply many text replacements with a script that fails unless each target occurs exactly once, then check `git diff`.
 confidence: 0.7
 domain: workflow
 source: approved

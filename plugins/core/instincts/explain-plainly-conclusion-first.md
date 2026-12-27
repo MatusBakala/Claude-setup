@@ -1,6 +1,7 @@
 ---
 id: explain-plainly-conclusion-first
 trigger: when the user asks what is being solved, whether and how a problem can be fixed, or says an earlier explanation was unclear or cluttered
+short: Explain problems and fixes conclusion first, in a few plain sentences, without process, file names or internal terms the user doesn't need to decide.
 confidence: 0.8
 domain: workflow
 source: approved
