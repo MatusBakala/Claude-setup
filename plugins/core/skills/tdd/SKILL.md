@@ -62,6 +62,9 @@ diakritika a špeciálne znaky, dátumy a časové zóny, desatinné čísla pri
 - Keď v teste nahrádzaš knižnicu → náhrada nesmie vedieť viac než skutočná (metódy, ktoré knižnica nemá, tvar chyby,
   kedy sa volanie naozaj odošle), a hlavnú cestu raz over so skutočnou knižnicou. Štedrejšia náhrada, napr. obyčajný
   Promise, chybu skryje a test prejde, hoci kód v prevádzke nefunguje.
+- Keď test čaká na udalosť a padá len pri behu celej sady → ohranič čakanie počtom pokusov, nie pevným časom, lebo na
+  vyťaženom počítači môže jedno čakanie prekročiť celý limit. Najprv over, že samostatne prejde a že chybu nespôsobila
+  tvoja zmena.
 
 ## Anti-vzory
 
