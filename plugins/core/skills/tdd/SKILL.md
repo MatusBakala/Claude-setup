@@ -65,6 +65,8 @@ diakritika a špeciálne znaky, dátumy a časové zóny, desatinné čísla pri
 - Keď test čaká na udalosť a padá len pri behu celej sady → ohranič čakanie počtom pokusov, nie pevným časom, lebo na
   vyťaženom počítači môže jedno čakanie prekročiť celý limit. Najprv over, že samostatne prejde a že chybu nespôsobila
   tvoja zmena.
+- Keď chybu napodobňuješ vlastnou simuláciou (falošná udalosť, náhradné okno, skúšobný server) → pridaj kontrolný
+  prípad, ktorý prejsť musí. Ak zlyhá aj ten, chybná je simulácia a o skutočnej chybe nehovorí nič.
 
 ## Anti-vzory
 
