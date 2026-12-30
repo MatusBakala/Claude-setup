@@ -60,7 +60,7 @@ Commitnutý stav je jediná odovzdávka – čo nie je v commite a v `PLAN.md`, 
 
 ## Koniec vetvy
 
-1. Finálne review podľa `SKILL.md` (Opus high len s pomenovaným spúšťačom, inak Sonnet medium;
+1. Finálne review podľa `SKILL.md` (Opus high len s pomenovaným spúšťačom, inak Opus medium;
    pri jednej vlne netreba).
 2. `security-reviewer`, ak niektorá vlna zasiahla bezpečnostný spúšťač.
 3. PR podľa preferencií (sekcia Pull requesty – popis napíš nanovo ako výsledný stav vetvy, nie ako súhrn vĺn);

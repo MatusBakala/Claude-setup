@@ -1,7 +1,7 @@
 ---
 name: code-reviewer
 description: Independent review of a diff - logic errors, unhandled cases, missing tests, needless complexity - with verifiable file:line findings ranked by severity. Use after each wave, before a commit, and as the final review before a pull request.
-model: sonnet
+model: opus
 effort: medium
 tools: Read, Grep, Glob, Bash
 ---

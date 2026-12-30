@@ -1,7 +1,7 @@
 ---
 name: implementer
 description: Implements exactly one part of a plan test-first (red, green, refactor), reading only the files listed in its brief, and hands off one commit. Use for every implementation step the orchestrator delegates.
-model: sonnet
+model: opus
 effort: medium
 tools: Read, Write, Edit, Bash, Grep, Glob
 skills: tdd

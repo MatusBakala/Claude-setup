@@ -49,26 +49,29 @@ Agenti sú z pluginu core; v zozname agentov môžu byť s predponou (`core:impl
 Model a effort agenta **smieš pri volaní zmeniť**, ale len podľa tejto tabuľky. Predvolené hodnoty
 sú v hlavičke agenta; meň ich, len keď náročnosť konkrétnej úlohy patrí do iného riadku.
 
+**Agenti, ktorí píšu, kontrolujú alebo skúmajú kód či opravujú build, bežia na Opuse, nie na Sonnete**, lebo slabší
+model môže prehliadnuť vážnu chybu. Náročnosť rozlišuj effortom. Rešerše a čítanie webu ostávajú najviac na Sonnete
+(inštinkt `research-subagents-max-sonnet`).
+
 | Náročnosť úlohy | Agent | Model · effort |
 |-----------------|-------|----------------|
 | deterministická (testy, počty, hromadné nahradenie) | žiadny – skript / Bash | – |
 | nájsť, kde niečo je | `hladac` | Haiku · high |
-| rozbitý build / prostredie | `build-error-resolver` | Sonnet · low |
-| bežná časť, review vlny, vystopovanie toku | `implementer`, `code-reviewer`, `code-explorer` | Sonnet · medium |
-| dlhšia, ale jasne zadaná časť; bezpečnosť | `implementer`, `security-reviewer` | Sonnet · high |
-| plán štandardnej zmeny; zložitá časť a ťažká logika (peniaze / riziko, migrácia, súbežnosť) | `architect`, `implementer` | Opus · medium |
+| rozbitý build / prostredie | `build-error-resolver` | Opus · low |
+| bežná časť, review vlny, vystopovanie toku | `implementer`, `code-reviewer`, `code-explorer` | Opus · medium |
+| plán štandardnej zmeny | `architect` | Opus · medium |
+| dlhšia alebo zložitá časť, ťažká logika (peniaze / riziko, migrácia, súbežnosť); bezpečnosť | `implementer`, `security-reviewer` | Opus · high |
 | plán veľkej zmeny; finálne review so spúšťačom | `architect`, `code-reviewer` | Opus · high |
 | architektúra novej aplikácie (zriedka) | `architect` | Opus · xhigh |
 
 - Náročnosť časti určuje plán: `routine` → bežná, `tricky` a `hard` → zložitá časť.
-  Zložitú časť daj hneď na Opus medium, nezačínaj ju so Sonnetom kvôli úspore.
+  Zložitú časť daj hneď na high, nezačínaj ju na medium kvôli úspore.
   Pri malej zmene bez plánu ju určíš ty.
-- **Effort implementera (Sonnet) určuješ ty**, medium alebo high. Anthropic pre Sonnet 5.5 odporúča
-  medium pre presne zadané agentické kódovanie a high pre ťažšie alebo dlhšie úlohy. Preto:
+- **Effort implementera určuješ ty**, medium alebo high:
   - **medium** – časť je presne zadaná (súbory, rozhranie, testy) v známom kóde,
-  - **high** – časť je dlhšia (8+ úprav alebo 3+ súbory) alebo v neznámom kóde, ale jasne zadaná,
+  - **high** – časť je zložitá, dlhšia (8+ úprav alebo 3+ súbory) alebo v neznámom kóde,
     alebo projekt má v `PLAN.md` náročnosť „zložitý“ (high je potom predvolený pre jeho bežné časti),
-  - opakovanie po slabom výsledku na medium → high, ďalší stupeň → Opus medium.
+  - opakovanie po slabom výsledku na medium → high.
 - **Eskalácia:** slabý alebo zlý výsledok → zopakuj úlohu raz o stupeň vyššie (nové volanie `Agent`;
   chýbajúcu informáciu alebo opravu dopĺňaš tomu istému agentovi cez `SendMessage`). Druhé zlyhanie →
   pozri sa na to sám alebo sa opýtaj používateľa.
@@ -128,19 +131,19 @@ Výsledok agenta obsahuje jeho `agentId`. `SendMessage` s `to: <agentId>` ho obn
 
 ## Review
 
-1. **Malá a štandardná zmena / každá vlna:** `code-reviewer` (Sonnet medium) nad diffom pred commitom
+1. **Malá a štandardná zmena / každá vlna:** `code-reviewer` (Opus medium) nad diffom pred commitom
    (pri vlnách po spojení vlny, pred ďalšou vlnou).
 2. **Finálne review pred PR** – len pri vetve s 2+ vlnami (pri jednej vlne je review vlny finálne):
    - **Opus · high**, ak platí aspoň jeden spúšťač – a ten jednou vetou pomenuj
-     („Opus review: mení IndexedDB schému“). Bez pomenovaného spúšťača Opus nespúšťaj.
+     („Review na high: mení IndexedDB schému“). Bez pomenovaného spúšťača high nedávaj.
      1. zmena formátu uložených dát alebo migrácia (IndexedDB, export, súbory)
      2. výpočty peňazí alebo rizika (P&L, veľkosť pozície, metriky backtestu)
      3. bezpečnostný spúšťač
      4. rozhranie, ktoré používajú iné moduly alebo projekty
      5. asynchrónnosť / súbežnosť
      6. veľká vetva: diff > ~800 riadkov alebo 3+ vlny
-   - inak **Sonnet · medium**.
-3. **`security-reviewer`** (Sonnet high) paralelne vždy, keď diff zasahuje bezpečnostný spúšťač.
+   - inak **Opus · medium**.
+3. **`security-reviewer`** (Opus high) paralelne vždy, keď diff zasahuje bezpečnostný spúšťač.
 
 Nálezy CRITICAL/HIGH over, daj opraviť (implementer s tým istým rozsahom) a review zopakuj.
 Ostatné nálezy a návrhy z hlásenia agenta nevynechaj: každý uveď používateľovi so stavom „opravené“,
@@ -178,7 +181,7 @@ prihlasovanie / oprávnenia, databázové dotazy.
 ## Kontrola na konci
 
 - veľkosť bola oznámená a sedela s prácou
-- každý agent dostal model / effort podľa tabuľky; Opus review malo pomenovaný spúšťač
+- každý agent dostal model / effort podľa tabuľky; finálne review na high malo pomenovaný spúšťač
 - obe brány boli dodržané (alebo výslovne zrušené používateľom)
 - `security-reviewer` bežal práve vtedy, keď bol dotknutý spúšťač
 - nové / zmenené správanie má testy; testy prechádzajú

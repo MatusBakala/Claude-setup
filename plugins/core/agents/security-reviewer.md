@@ -1,7 +1,7 @@
 ---
 name: security-reviewer
 description: Security review of a change - secrets in code, XSS, injection, unsafe file handling, external API calls, authentication. Use when the diff touches user input, imported files, external APIs, keys, file paths, shell commands or login.
-model: sonnet
+model: opus
 effort: high
 tools: Read, Grep, Glob, Bash
 ---

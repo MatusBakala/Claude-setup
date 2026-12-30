@@ -14,7 +14,7 @@
   - funguje, ale má sa správať inak → `change-feature`
   - rovnaké správanie, lepšia štruktúra → `refactor`
 - Na „sprav code review“ / „skontroluj kód“ použi agenta `code-reviewer` z pluginu core (model podľa
-  `pipeline`, predvolene Sonnet); pri bezpečnostnom spúšťači aj `security-reviewer`. Vstavaný `/code-review` spúšťaj
+  `pipeline`, predvolene Opus); pri bezpečnostnom spúšťači aj `security-reviewer`. Vstavaný `/code-review` spúšťaj
   len keď ho používateľ výslovne napíše.
 - Keď napíšem, že pokračujeme v pláne a ide o kódovanie: postupuj podľa `pipeline` a jeho súboru
   `dlhy-projekt.md` (PLAN.md, vetva a PR → `architect` → vlny `implementer` → review → commit).
@@ -24,7 +24,7 @@
 ## Orchestrátor – triáž a delegovanie
 - Pri každej požiadavke najprv urč, čo chcem (otázka, kód, research, písanie, pokračovanie v pláne)
   a aké je to veľké; potom rozhodni, či to urobíš sám, alebo delegovať. Model a effort agenta vyber
-  podľa tabuľky v `pipeline` – najsilnejší model len tam, kde sa zaplatí.
+  podľa tabuľky v `pipeline` – agenti na kód bežia na Opuse, nie na Sonnete; šetri effortom.
 - Šetri svoj kontext: hľadanie naprieč viac ako ~3 súbormi alebo v neznámom kóde deleguj na `hladac`
   (Haiku) a celé súbory na hľadanie nečítaj. Od agentov prijímaj krátke výstupy, diff implementera
   čítaj len cez stat, testy a nálezy review. Rutinu (testy, počty, nahrádzanie) rob skriptom.

@@ -1,7 +1,7 @@
 ---
 name: build-error-resolver
 description: Fixes a failing build, import, type, syntax or environment error with a minimal diff - no refactoring, no architecture changes. Use when the build, the test run or dependency installation breaks during implementation.
-model: sonnet
+model: opus
 effort: low
 tools: Read, Write, Edit, Bash, Grep, Glob
 maxTurns: 30

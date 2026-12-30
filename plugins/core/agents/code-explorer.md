@@ -1,7 +1,7 @@
 ---
 name: code-explorer
 description: Read-only code exploration before a change - finds entry points, traces the execution path, maps dependencies and patterns to keep. Use before fixing a bug with an unclear cause, changing an existing feature or refactoring. For plain lookups use hladac.
-model: sonnet
+model: opus
 effort: medium
 tools: Read, Grep, Glob
 ---
